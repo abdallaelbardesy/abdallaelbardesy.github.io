@@ -142,6 +142,128 @@ for (const node of $$(".chapter .node")) {
   );
 }
 
+/* ---------- avatar: a little Abdalla who walks the road ---------- */
+// Drawn in a 100x200 box with feet at y=190; legs are shared by the back and front views.
+const AV_SKIN = "#d6a585",
+  AV_SHADE = "#c08c6c",
+  AV_HAIR = "#1a1411",
+  AV_SUIT = "#1c1f27",
+  AV_INK = "#15161a";
+function avatarArm(cls, x, watch) {
+  return `<g class="av-arm ${cls}"><rect x="${x}" y="68" width="11" height="48" rx="5.5" fill="#191c24"/>
+    <circle cx="${x + 5.5}" cy="119" r="4.6" fill="${AV_SKIN}"/>${watch ? `<rect x="${x + 0.5}" y="110.5" width="10" height="3.6" rx="1.2" fill="#2c3038"/>` : ""}</g>`;
+}
+function createAvatar(greeting, farewell) {
+  const el = document.createElement("div");
+  el.className = "jr-avatar";
+  el.setAttribute("aria-hidden", "true");
+  const profile = (
+    m,
+  ) => `<g class="av-prof-${m ? "l" : "r"}"${m ? ' transform="translate(100 0) scale(-1 1)"' : ""}>
+      <path d="M62.5 29Q70.5 32 69.5 40Q68.5 47 62.5 48Z" fill="${AV_SKIN}"/>
+      <path d="M68.6 38.5l2.8 3.4-2.6.7" fill="${AV_SHADE}"/>
+      <path d="M63.5 31.6a5.4 5.4 0 0 1 5 6.4" fill="none" stroke="${AV_INK}" stroke-width="1.6"/></g>`;
+  el.innerHTML = `<div class="av-bubble"></div>
+  <svg viewBox="0 0 100 200">
+    <ellipse cx="50" cy="189" rx="30" ry="7" fill="#3d6dff" opacity=".28"/>
+    <ellipse cx="50" cy="189" rx="20" ry="4.5" fill="#000" opacity=".5"/>
+    <g class="av-turn"><g class="av-body">
+      <g class="av-leg av-leg-l"><path d="M38 136h11l-1 46h-9z" fill="#20232c"/><ellipse cx="43.5" cy="185" rx="7" ry="3.6" fill="#0c0c0e"/></g>
+      <g class="av-leg av-leg-r"><path d="M51 136h11l-1 46h-9z" fill="#20232c"/><ellipse cx="56.5" cy="185" rx="7" ry="3.6" fill="#0c0c0e"/></g>
+      <g class="av-back"><g transform="translate(0 20)">
+        ${avatarArm("av-arm-l", 20, true)}${avatarArm("av-arm-r", 69, false)}
+        <rect x="45" y="48" width="10" height="14" rx="3" fill="${AV_SHADE}"/>
+        <path d="M29 68Q50 60 71 68L75 124Q50 130 25 124Z" fill="${AV_SUIT}"/>
+        <path d="M50 66V127M44 118v8" stroke="#111318" stroke-width="1.2"/>
+        <path d="M41 63Q50 67 59 63L58 58.5Q50 62 42 58.5Z" fill="#f3f3f1"/>
+        <g class="av-head"><g transform="translate(50 52) scale(1.24) translate(-50 -52)">
+          <ellipse class="av-ear-l" cx="34" cy="38" rx="3" ry="5" fill="${AV_SHADE}"/>
+          <ellipse class="av-ear-r" cx="66" cy="38" rx="3" ry="5" fill="${AV_SHADE}"/>
+          <ellipse cx="50" cy="36" rx="16" ry="18" fill="${AV_SKIN}"/>
+          ${profile(false)}${profile(true)}
+          <path d="M33.5 39Q31 13 50 13Q69 13 66.5 39Q65 48 58 50.5Q50 52.5 42 50.5Q35 48 33.5 39Z" fill="${AV_HAIR}"/>
+          <path d="M30.5 34.5h5M64.5 34.5h5" stroke="${AV_INK}" stroke-width="1.6" stroke-linecap="round"/>
+        </g></g>
+      </g></g>
+      <g class="av-front"><g transform="translate(0 20)">
+        ${avatarArm("av-arm-idle", 20, false)}
+        <rect x="45" y="48" width="10" height="14" rx="3" fill="${AV_SHADE}"/>
+        <path d="M29 68Q50 60 71 68L75 124Q50 130 25 124Z" fill="${AV_SUIT}"/>
+        <path d="M41.5 63L50 104L58.5 63Z" fill="#f3f3f1"/>
+        <path d="M41.5 63L47.5 96M58.5 63L52.5 96" stroke="#101217" stroke-width="1.6"/>
+        <circle cx="50" cy="76" r=".9" fill="#9aa1ad"/><circle cx="50" cy="86" r=".9" fill="#9aa1ad"/><circle cx="50" cy="111" r="1.4" fill="#2c3038"/>
+        <g class="av-wave">${avatarArm("", 69, true)}</g>
+        <g class="av-face" transform="translate(50 52) scale(1.24) translate(-50 -52)">
+          <ellipse cx="34" cy="38" rx="3" ry="5" fill="${AV_SHADE}"/><ellipse cx="66" cy="38" rx="3" ry="5" fill="${AV_SHADE}"/>
+          <ellipse cx="50" cy="36" rx="16" ry="18" fill="${AV_SKIN}"/>
+          <path d="M33.5 36Q31 12 50 12Q69 12 66.5 36Q64 24 56 22.5Q48 26 40 23.5Q35 27 33.5 36Z" fill="${AV_HAIR}"/>
+          <path d="M39 30.5q4-2 8 0M53 30.5q4-2 8 0" stroke="${AV_HAIR}" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+          <g class="av-eyes" fill="${AV_HAIR}"><circle cx="43" cy="37.5" r="1.5"/><circle cx="57" cy="37.5" r="1.5"/></g>
+          <g fill="#ffffff1f" stroke="${AV_INK}" stroke-width="1.6"><circle cx="43" cy="37" r="5.4"/><circle cx="57" cy="37" r="5.4"/></g>
+          <path d="M48.4 36.6q1.6-1.3 3.2 0M37.6 36H34M62.4 36H66" stroke="${AV_INK}" stroke-width="1.4" fill="none"/>
+          <path d="M50 40v3.8l-1.7.6" stroke="${AV_SHADE}" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M45.2 46.4q4.8 3.2 9.6 0" stroke="#8a4b3c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        </g>
+      </g></g>
+    </g></g>
+  </svg>`;
+  const q = (sel) => el.querySelector(sel);
+  const parts = {
+    bubble: q(".av-bubble"),
+    turn: q(".av-turn"),
+    body: q(".av-body"),
+    back: q(".av-back"),
+    front: q(".av-front"),
+    legL: q(".av-leg-l"),
+    legR: q(".av-leg-r"),
+    armL: q(".av-arm-l"),
+    armR: q(".av-arm-r"),
+    head: q(".av-head"),
+    profL: q(".av-prof-l"),
+    profR: q(".av-prof-r"),
+    earL: q(".av-ear-l"),
+    earR: q(".av-ear-r"),
+  };
+  const st = { phase: 0, amp: 0, look: 0, f: 1, bubble: "" };
+  function update({ x, y, h, dc, look, front, end, lean }) {
+    st.amp += (clamp(Math.abs(dc) * 45) - st.amp) * 0.15;
+    st.phase += Math.abs(dc) * Math.PI * 2 * 3.2;
+    st.look += (look - st.look) * 0.09;
+    st.f += ((front ? 1 : 0) - st.f) * 0.1;
+    const w = h * 0.5;
+    el.style.width = `${w}px`;
+    el.style.height = `${h}px`;
+    el.style.transform = `translate3d(${(x - w / 2).toFixed(1)}px,${(y - h).toFixed(1)}px,0) rotate(${lean.toFixed(2)}deg)`;
+    const s = Math.sin(st.phase),
+      a = st.amp;
+    const lift = (v) =>
+      `translateY(${(-Math.max(0, v) * 7 * a).toFixed(2)}px) scaleY(${(1 - Math.max(0, v) * 0.09 * a).toFixed(3)})`;
+    parts.legL.style.transform = lift(s);
+    parts.legR.style.transform = lift(-s);
+    parts.armL.style.transform = `rotate(${(-s * 6 * a).toFixed(2)}deg) scaleY(${(1 - Math.max(0, -s) * 0.12 * a).toFixed(3)})`;
+    parts.armR.style.transform = `rotate(${(-s * 6 * a).toFixed(2)}deg) scaleY(${(1 - Math.max(0, s) * 0.12 * a).toFixed(3)})`;
+    parts.body.style.transform = `translateY(${(-Math.abs(s) * 3 * a).toFixed(2)}px) rotate(${(s * 1.5 * a).toFixed(2)}deg)`;
+    const L = st.look;
+    parts.head.style.transform = `translateX(${(L * 3.2).toFixed(2)}px) rotate(${(L * 11).toFixed(2)}deg)`;
+    parts.profR.style.opacity = clamp(L * 2.2).toFixed(3);
+    parts.profL.style.opacity = clamp(-L * 2.2).toFixed(3);
+    parts.earR.style.opacity = (1 - clamp(L * 1.5)).toFixed(3);
+    parts.earL.style.opacity = (1 - clamp(-L * 1.5)).toFixed(3);
+    // turning around: squash horizontally and swap views halfway through
+    parts.turn.style.transform = `scaleX(${Math.max(0.06, Math.abs(Math.cos(Math.PI * st.f))).toFixed(3)})`;
+    const showFront = st.f >= 0.5;
+    parts.front.style.display = showFront ? "" : "none";
+    parts.back.style.display = showFront ? "none" : "";
+    const say = st.f > 0.85 ? (end ? farewell : greeting) : "";
+    if (say) parts.bubble.textContent = say;
+    parts.bubble.classList.toggle("on", !!say);
+    return (
+      st.amp < 0.004 && Math.abs(look - st.look) < 0.004 && Math.abs((front ? 1 : 0) - st.f) < 0.004
+    );
+  }
+  return { el, update };
+}
+
 /* ---------- the road: scroll walks you past my chapters and work ---------- */
 const journey = $("#journey");
 const chapters = $$(".story .chapter");
@@ -403,6 +525,35 @@ if (journey && stops.length) {
       end.style.transform = `scale(${(0.94 + e * 0.06).toFixed(3)})`;
       end.classList.toggle("on", e > 0.5);
     }
+    const avatar = createAvatar(
+      text("Hi! I’m Abdalla. Walk with me", "أهلًا! أنا عبد الله، تعالى نمشي سوا"),
+      text("Thanks for walking with me!", "شكرًا إنك مشيت معايا!"),
+    );
+    stopsEl.append(avatar.el);
+    let prevCam = cam;
+    function walker(v) {
+      const dc = cam - prevCam;
+      prevCam = cam;
+      const h = mobile ? Math.min(H * 0.19, 180) : Math.min(H * 0.3, 280);
+      // stand on the road just above the progress bar
+      const z = Math.max(-0.2, v.G / (H - (mobile ? 66 : 78) - v.hz) - 1);
+      const p = project(v, 0, z);
+      const ahead = project(v, 0, z + 0.6);
+      const lean = clamp(((ahead.x - p.x) / v.Sx) * 10, -6, 6);
+      const near = current >= 0 && Math.abs(current + 1 + READ - cam - READ) < 0.45;
+      const end = cam > N + 0.55;
+      avatar.el.style.zIndex = String(1000 - Math.round(z * 100));
+      return avatar.update({
+        x: p.x,
+        y: p.y,
+        h,
+        dc,
+        look: near ? cards[current].side : 0,
+        front: cam < 0.3 || end,
+        end,
+        lean,
+      });
+    }
     function frame() {
       raf = 0;
       target = camera();
@@ -414,8 +565,10 @@ if (journey && stops.length) {
         Math.abs(look.tx - look.x) < 0.001 &&
         Math.abs(look.ty - look.y) < 0.001;
       if (settled) cam = target;
-      place(draw());
-      if (!settled && visible) raf = requestAnimationFrame(frame);
+      const v = draw();
+      place(v);
+      const still = walker(v);
+      if (!(settled && still) && visible) raf = requestAnimationFrame(frame);
     }
     const kick = () => {
       if (visible && !raf) raf = requestAnimationFrame(frame);
@@ -440,7 +593,10 @@ if (journey && stops.length) {
       });
     measure();
     cam = camera();
-    place(draw());
+    prevCam = cam;
+    const v0 = draw();
+    place(v0);
+    walker(v0);
     $$("img", stopsEl).forEach((img) =>
       img.addEventListener("load", () => (measure(), kick()), { once: true }),
     );
