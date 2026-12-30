@@ -333,7 +333,7 @@ if (journey && stops.length) {
       return k + f - (Math.sin(2 * Math.PI * f) / (2 * Math.PI)) * 0.82;
     }
     function measure() {
-      dpr = Math.min(devicePixelRatio || 1, 1.75);
+      dpr = Math.min(devicePixelRatio || 1, canvas.clientWidth < 760 ? 1.5 : 1.75);
       W = canvas.clientWidth;
       H = canvas.clientHeight;
       canvas.width = W * dpr;

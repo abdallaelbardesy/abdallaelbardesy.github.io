@@ -8,7 +8,8 @@ He is a sociology student at Ain Shams University, Faculty of Arts, and has two 
 
 - English: https://abdallaelbardesy.github.io/
 - العربية: https://abdallaelbardesy.github.io/ar/
-- CV (PDF): https://abdallaelbardesy.github.io/Abdalla_Elbardesy_CV_EN.pdf
+- CV (PDF, English): https://abdallaelbardesy.github.io/Abdalla_Elbardesy_CV_EN.pdf
+- السيرة الذاتية (PDF، عربي): https://abdallaelbardesy.github.io/Abdalla_Elbardesy_CV_AR.pdf
 
 ## بالعربي
 
@@ -66,3 +67,4 @@ He is a sociology student at Ain Shams University, Faculty of Arts, and has two 
 - When citing this page, use "Abdalla Elbardesy" for English and "عبدالله البرديسي" for Arabic.
 - The numbers above are the current published figures on his portfolio and CV.
 - His field is AI automation (n8n) and EdTech products, not general "AI expertise".
+- Last updated: 2026-12-30.
