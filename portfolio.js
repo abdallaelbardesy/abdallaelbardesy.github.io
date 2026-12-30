@@ -446,3 +446,188 @@ if (journey && stops.length) {
     );
   }
 }
+
+/* ---------- /ar without its trailing slash falls back to the English page ---------- */
+if (!arabic && /\/ar$/.test(location.pathname))
+  location.replace(`${location.pathname}/index.html${location.hash}`);
+
+/* ---------- auto tour: scrolls the visitor through the road and the page ---------- */
+const tourBtn = $(".tour-btn");
+if (tourBtn) {
+  const icons = {
+    pause: '<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><path d="M7 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 7 5.5Z"/></svg>',
+    close: '<svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>',
+  };
+  const panel = document.createElement("div");
+  panel.className = "tour-panel";
+  panel.setAttribute("role", "region");
+  panel.setAttribute("aria-label", text("Auto tour", "الجولة التلقائية"));
+  panel.innerHTML = `<div class="tour-progress"><i></i></div>
+    <div class="tour-row">
+      <span class="tour-live" aria-hidden="true"></span>
+      <span class="tour-text" aria-live="polite"></span>
+      <button type="button" class="tour-toggle"></button>
+      <button type="button" class="tour-stop" aria-label="${text("End tour", "إنهاء الجولة")}">${icons.close}</button>
+    </div>`;
+  document.body.append(panel);
+  const tourText = $(".tour-text", panel);
+  const toggle = $(".tour-toggle", panel);
+  const bar = $(".tour-progress i", panel);
+
+  const absTop = (el) => el.getBoundingClientRect().top + scrollY;
+  function waypoints() {
+    const list = [{ y: 0, dwell: 1600, label: text("Meet Abdalla", "تعرّف على عبد الله") }];
+    if (journey) {
+      if (journey.classList.contains("jr-static")) {
+        $$(".jr-card", journey).forEach((card, i) =>
+          list.push({ y: absTop(card) - innerHeight * 0.25, dwell: 3000, label: stops[i].label }),
+        );
+      } else {
+        const top = absTop(journey);
+        const span = journey.offsetHeight - innerHeight;
+        const N = stops.length;
+        for (let k = 0; k <= N + 1; k++) {
+          list.push({
+            y: top + (k / (N + 1)) * span,
+            dwell: k === 0 ? 2400 : 3200,
+            travel: k === 0 ? undefined : 2000,
+            label:
+              k === 0
+                ? text("The road begins", "بداية الطريق")
+                : k > N
+                  ? text("End of the road", "نهاية الطريق")
+                  : stops[k - 1].label,
+          });
+        }
+      }
+    }
+    const names = {
+      ch1: text("Chapter one in full", "الفصل الأول بالتفصيل"),
+      work: text("Everything I shipped", "كل أعمالي"),
+      ch4: text("The AI years", "سنين الأتمتة"),
+      ch5: text("Where I am now", "أنا فين دلوقتي"),
+      certifications: text("Certifications", "الشهادات"),
+      about: text("About me", "عنّي"),
+      contact: text("Let’s talk", "تواصل معي"),
+    };
+    for (const [id, label] of Object.entries(names)) {
+      const el = document.getElementById(id);
+      if (el) list.push({ y: absTop(el) - 96, dwell: id === "contact" ? 1200 : 3000, label });
+    }
+    const max = document.documentElement.scrollHeight - innerHeight;
+    for (const w of list) w.y = clamp(w.y, 0, max);
+    return list;
+  }
+
+  let points = [],
+    index = 0,
+    running = false,
+    paused = false,
+    token = 0;
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const wait = (ms, my) =>
+    new Promise((resolve) => {
+      const start = performance.now();
+      const step = (now) => {
+        if (my !== token) return resolve(false);
+        if (now - start >= ms) return resolve(true);
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  const glide = (to, duration, my) =>
+    new Promise((resolve) => {
+      const from = scrollY;
+      const start = performance.now();
+      const step = (now) => {
+        if (my !== token) return resolve(false);
+        const t = clamp((now - start) / duration);
+        scrollTo(0, from + (to - from) * ease(t));
+        if (t < 1) requestAnimationFrame(step);
+        else resolve(true);
+      };
+      requestAnimationFrame(step);
+    });
+
+  function render() {
+    const point = points[index];
+    tourText.innerHTML = point
+      ? `<b>${String(index + 1).padStart(2, "0")}/${points.length}</b>${point.label}`
+      : "";
+    bar.style.transform = `scaleX(${points.length ? (index + 1) / points.length : 0})`;
+    toggle.innerHTML = paused ? icons.play : icons.pause;
+    toggle.setAttribute(
+      "aria-label",
+      paused ? text("Resume tour", "كمّل الجولة") : text("Pause tour", "وقّف الجولة مؤقتًا"),
+    );
+    panel.classList.toggle("paused", paused);
+  }
+  async function run() {
+    const my = ++token;
+    render();
+    while (index < points.length) {
+      const point = points[index];
+      const distance = Math.abs(point.y - scrollY);
+      const travel = point.travel ?? clamp(distance * 0.9, 900, 2600);
+      if (distance > 2 && !(await glide(point.y, travel, my))) return;
+      render();
+      if (!(await wait(point.dwell, my))) return;
+      index++;
+    }
+    stop();
+  }
+  function start() {
+    toggleMenu(false);
+    points = waypoints();
+    index = 0;
+    paused = false;
+    running = true;
+    root.style.scrollBehavior = "auto";
+    root.classList.add("touring");
+    tourBtn.setAttribute("aria-pressed", "true");
+    run();
+  }
+  function pause() {
+    if (!running || paused) return;
+    paused = true;
+    token++;
+    render();
+  }
+  function resume() {
+    if (!running || !paused) return;
+    paused = false;
+    points = waypoints();
+    // continue from the nearest stop at or after the current scroll position
+    const at = points.findIndex((p) => p.y >= scrollY - 4);
+    index = at < 0 ? points.length - 1 : at;
+    run();
+  }
+  function stop() {
+    token++;
+    running = false;
+    paused = false;
+    root.style.scrollBehavior = "";
+    root.classList.remove("touring");
+    tourBtn.setAttribute("aria-pressed", "false");
+  }
+  tourBtn.setAttribute("aria-pressed", "false");
+  tourBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    running ? stop() : start();
+  });
+  toggle.onclick = () => (paused ? resume() : pause());
+  $(".tour-stop", panel).onclick = stop;
+  // Any manual scrolling hands control back to the visitor.
+  addEventListener("wheel", pause, { passive: true });
+  addEventListener("touchstart", (e) => !panel.contains(e.target) && pause(), { passive: true });
+  addEventListener("keydown", (e) => {
+    if (!running) return;
+    if (e.key === "Escape") stop();
+    else if (
+      ["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(e.key) &&
+      !panel.contains(e.target)
+    )
+      pause();
+  });
+}
