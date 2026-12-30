@@ -453,6 +453,7 @@ if (!arabic && /\/ar$/.test(location.pathname))
 
 /* ---------- auto tour: scrolls the visitor through the road and the page ---------- */
 const tourBtn = $(".tour-btn");
+const playPath = $(".tour-btn svg")?.innerHTML;
 if (tourBtn) {
   const icons = {
     pause: '<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>',
@@ -586,6 +587,8 @@ if (tourBtn) {
     root.style.scrollBehavior = "auto";
     root.classList.add("touring");
     tourBtn.setAttribute("aria-pressed", "true");
+    $("svg", tourBtn).innerHTML = '<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>';
+    $("span", tourBtn).textContent = text("Stop tour", "إيقاف الجولة");
     run();
   }
   function pause() {
@@ -610,6 +613,8 @@ if (tourBtn) {
     root.style.scrollBehavior = "";
     root.classList.remove("touring");
     tourBtn.setAttribute("aria-pressed", "false");
+    $("svg", tourBtn).innerHTML = playPath;
+    $("span", tourBtn).textContent = text("Auto tour", "جولة تلقائية");
   }
   tourBtn.setAttribute("aria-pressed", "false");
   tourBtn.addEventListener("click", (e) => {
