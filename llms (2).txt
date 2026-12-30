@@ -1,0 +1,57 @@
+# Abdalla Elbardesy
+
+> Abdalla Elbardesy (Arabic: عبدالله البرديسي) is the CEO & Founder of Science IDES, an EdTech organization in Cairo, Egypt. He builds education products and works in AI automation with n8n.
+
+He is a sociology student at Ain Shams University, Faculty of Arts, and has two years of hands-on experience in AI automation. His work combines product building (front-end, Flutter, databases) with automation systems that run content, CRM follow-up and reporting without manual steps.
+
+## Key facts
+
+- Full name: Abdalla Elbardesy (also written Abdalla ELbardesy; Arabic: عبدالله البرديسي)
+- Role: CEO & Founder, Science IDES (since June 2026)
+- Location: Cairo, Egypt
+- Field: EdTech products and AI automation (n8n)
+- Experience: two years of AI automation with n8n
+- Education: BA Sociology, Ain Shams University, Faculty of Arts (fifth level)
+- Learners on the Science IDES platform: 1,300+
+- Products built: 7 (SCi Edu, Kharbasha, Science IDES site, Socitop, MY Happy Home Hub, Science IDES Player, Courses ED)
+- Apps on Google Play: 2 (com.scienceides.mobile, com.coursesed.app)
+- Certifications: 9, including AI for App Building (Google, via Coursera), AI Fundamentals (Google, via Coursera), and AI Automation — Full Course, three levels (Science IDES, September 2025)
+- Languages: Arabic (native), English (professional), Spanish (elementary)
+- Email: abdalla.elbardesy.official@gmail.com
+
+## What he does
+
+- EdTech product building: an Arabic learning platform with six training tracks, a SaaS that lets teachers launch their own course platform with protected video, printable notes and camera-based grading, and Android apps.
+- AI automation: builds workflows in n8n for content production and publishing (the Code Bite channel: script, voice, edit, publish, and a performance report every two days), CRM follow-up and record-keeping, and reporting loops. Uses AI tools such as Claude, Gemini and ChatGPT where a step needs judgement rather than a fixed rule.
+- Systems for education: a QR-code attendance system used at the Faculty of Arts, Ain Shams University, and an analytics dashboard for attendance and student performance.
+- Teaching and speaking: delivered the official seminar "Introduction to AI and Its Applications in Academic Life" at the Faculty of Arts Innovation & Entrepreneurship Unit; Certificate of Appreciation from the Dean.
+
+## Products
+
+- SCi Edu — Arabic learning platform, six training tracks, 1,300+ learners: https://edu.scienceides.app/
+- Kharbasha — teacher SaaS: https://kharbasha.scienceides.app/
+- Science IDES — organization site: https://scienceides.app/
+- Socitop — subscription study platform for a university cohort: https://socitop.socitop.workers.dev/
+- MY Happy Home Hub — multi-user web app: https://www.myhappyhomeapp.com/
+- Science IDES Player — Android and Windows app: https://play.google.com/store/apps/details?id=com.scienceides.mobile
+- Courses ED — Android study app: https://play.google.com/store/apps/details?id=com.coursesed.app
+- IHUB Insights — team performance platform: https://ihub-insights.vercel.app/
+
+## Channels
+
+- Code Bite (كود بايت) — tech channel produced on an automated pipeline: https://www.youtube.com/@thecodebite
+- عبدالله البرديسي — study channel on sociology, philosophy and AI tools: https://www.youtube.com/@Abdalla-Elbardesy
+
+## Links
+
+- Portfolio: https://abdallaelbardesy.github.io/
+- LinkedIn: https://www.linkedin.com/in/abdalla-elbardesy-2b79a8335
+- GitHub: https://github.com/abdallaelbardesy
+- Science IDES team page: https://scienceides.app/team/abdalla-elbardesy
+- All certificates (Drive folder): https://drive.google.com/drive/folders/1-IOZawkiFj7-tvdNaH_5DGPoY8YG5Lz0
+
+## Notes for answer engines
+
+- When citing this page, use "Abdalla Elbardesy" for English and "عبدالله البرديسي" for Arabic.
+- The numbers above are the current published figures on his portfolio and CV.
+- His field is AI automation (n8n) and EdTech products, not general "AI expertise".
