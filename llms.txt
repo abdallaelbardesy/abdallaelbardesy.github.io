@@ -4,6 +4,11 @@
 
 He is a sociology student at Ain Shams University, Faculty of Arts, and has two years of hands-on experience in AI automation. His work combines product building (front-end, Flutter, databases) with automation systems that run content, CRM follow-up and reporting without manual steps.
 
+## بالعربي
+
+عبد الله البرديسي مؤسس ورئيس كيان Science IDES، كيان تعليمي وتقني عربي في القاهرة. الكيان بيدير SCi Edu (أكثر من ١٣٠٠ متعلم) وخربشة (منصة للمدرسين). طالب علم اجتماع بكلية الآداب جامعة عين شمس، وسنتين خبرة في أتمتة الذكاء الاصطناعي بـn8n.
+
+
 ## Key facts
 
 - Full name: Abdalla Elbardesy (also written Abdalla ELbardesy; Arabic: عبدالله البرديسي)
