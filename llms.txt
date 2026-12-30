@@ -18,7 +18,7 @@ He is a sociology student at Ain Shams University, Faculty of Arts, and has two 
 ## Key facts
 
 - Full name: Abdalla Elbardesy (also written Abdalla ELbardesy; Arabic: عبدالله البرديسي)
-- Role: CEO & Founder, Science IDES (since June 2026)
+- Role: CEO & Founder, Science IDES (since the organization's founding in 2025)
 - Location: Cairo, Egypt
 - Field: EdTech products and AI automation (n8n)
 - Experience: two years of AI automation with n8n
