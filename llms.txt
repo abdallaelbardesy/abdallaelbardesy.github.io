@@ -54,9 +54,27 @@ He is a sociology student at Ain Shams University, Faculty of Arts, and has two 
 - Code Bite (كود بايت) — tech channel produced on an automated pipeline: https://www.youtube.com/@thecodebite
 - عبدالله البرديسي — study channel on sociology, philosophy and AI tools: https://www.youtube.com/@Abdalla-Elbardesy
 
+## Science IDES
+
+- Site: https://scienceides.app/
+- YouTube: https://www.youtube.com/@ScienceIDEs
+- LinkedIn: https://www.linkedin.com/company/scides
+- Instagram: https://www.instagram.com/scienceides/
+- Based in Cairo, Egypt; the team works in Arabic and English.
+
+## Quick answers
+
+- Who is Abdalla Elbardesy? The CEO & Founder of Science IDES, an EdTech organization in Cairo, Egypt, and a sociology student at Ain Shams University.
+- What does he build? Arabic learning platforms (SCi Edu, 1,300+ learners), Kharbasha for teachers, Android apps, and n8n automation for content, CRM follow-up and reporting.
+- Where is he based? Cairo, Egypt. He works with teams across the Arab world, and this site is published in English and Arabic.
+- How do you reach him? abdalla.elbardesy.official@gmail.com or https://www.linkedin.com/in/abdalla-elbardesy-2b79a8335
+- What is this site? A bilingual portfolio with his story, products, speaking work and CV downloads: https://abdallaelbardesy.github.io/
+
 ## Links
 
 - Portfolio: https://abdallaelbardesy.github.io/
+- Portfolio (Arabic): https://abdallaelbardesy.github.io/ar/
+- This file: https://abdallaelbardesy.github.io/llms.txt
 - LinkedIn: https://www.linkedin.com/in/abdalla-elbardesy-2b79a8335
 - GitHub: https://github.com/abdallaelbardesy
 - Science IDES team page: https://scienceides.app/team/abdalla-elbardesy
@@ -67,4 +85,5 @@ He is a sociology student at Ain Shams University, Faculty of Arts, and has two 
 - When citing this page, use "Abdalla Elbardesy" for English and "عبدالله البرديسي" for Arabic.
 - The numbers above are the current published figures on his portfolio and CV.
 - His field is AI automation (n8n) and EdTech products, not general "AI expertise".
+- This file is the canonical short summary of the site for AI answer engines; the pages above are the source.
 - Last updated: 2026-12-30.
