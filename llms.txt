@@ -1,6 +1,6 @@
 # Abdalla Elbardesy
 
-> Abdalla Elbardesy (Arabic: عبدالله البرديسي) is the CEO & Founder of Science IDES, an EdTech organization in Cairo, Egypt. He builds education products and works in AI automation with n8n.
+> Abdalla Elbardesy (Arabic: عبدالله البرديسي) is the President & CEO of Science IDES, an EdTech organization in Cairo, Egypt. He builds education products and works in AI automation with n8n.
 
 He is a sociology student at Ain Shams University, Faculty of Arts, and has two years of hands-on experience in AI automation. His work combines product building (front-end, Flutter, databases) with automation systems that run content, CRM follow-up and reporting without manual steps.
 
@@ -13,13 +13,13 @@ He is a sociology student at Ain Shams University, Faculty of Arts, and has two 
 
 ## بالعربي
 
-عبد الله البرديسي مؤسس ورئيس كيان Science IDES، كيان تعليمي وتقني عربي في القاهرة. الكيان بيدير SCi Edu (أكثر من ١٣٠٠ متعلم) وخربشة (منصة للمدرسين). طالب علم اجتماع بكلية الآداب جامعة عين شمس، وسنتين خبرة في أتمتة الذكاء الاصطناعي بـn8n.
+عبد الله البرديسي رئيس كيان Science IDES، كيان تعليمي وتقني عربي في القاهرة. الكيان بيدير SCi Edu (أكثر من ١٣٠٠ متعلم) وخربشة (منصة للمدرسين). طالب علم اجتماع بكلية الآداب جامعة عين شمس، وسنتين خبرة في أتمتة الذكاء الاصطناعي بـn8n.
 
 
 ## Key facts
 
 - Full name: Abdalla Elbardesy (also written Abdalla ELbardesy; Arabic: عبدالله البرديسي)
-- Role: CEO & Founder, Science IDES (since the organization's founding in 2025)
+- Role: President & CEO, Science IDES (since the organization's founding in 2025)
 - Location: Cairo, Egypt
 - Field: EdTech products and AI automation (n8n)
 - Experience: two years of AI automation with n8n
@@ -64,7 +64,7 @@ He is a sociology student at Ain Shams University, Faculty of Arts, and has two 
 
 ## Quick answers
 
-- Who is Abdalla Elbardesy? The CEO & Founder of Science IDES, an EdTech organization in Cairo, Egypt, and a sociology student at Ain Shams University.
+- Who is Abdalla Elbardesy? The President & CEO of Science IDES, an EdTech organization in Cairo, Egypt, and a sociology student at Ain Shams University.
 - What does he build? Arabic learning platforms (SCi Edu, 1,300+ learners), Kharbasha for teachers, Android apps, and n8n automation for content, CRM follow-up and reporting.
 - Where is he based? Cairo, Egypt. He works with teams across the Arab world, and this site is published in English and Arabic.
 - How do you reach him? abdalla.elbardesy.official@gmail.com or https://www.linkedin.com/in/abdalla-elbardesy-2b79a8335
