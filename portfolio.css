@@ -442,7 +442,17 @@ html[lang="ar"] #home .hero-name {
   letter-spacing: 0;
   line-height: 1.25;
   top: 22%;
-  font-size: min(9.6vw, 17svh);
+  font-size: min(8.8vw, 15.6svh);
+}
+html[lang="ar"] #home .n2 {
+  font-size: 1em;
+  font-weight: 700;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: inherit;
+  padding-inline-end: 0;
+  translate: calc(var(--p) * 16vw * var(--dir) + var(--mx) * -10px) 0;
 }
 .portrait-pos {
   position: absolute;
@@ -475,8 +485,8 @@ html[lang="ar"] #home .hero-name {
   width: auto;
   max-width: none;
   filter: contrast(1.04) saturate(0.94);
-  -webkit-mask-image: linear-gradient(#000 70%, transparent 99%);
-  mask-image: linear-gradient(#000 70%, transparent 99%);
+  -webkit-mask-image: linear-gradient(#000 82%, rgba(0, 0, 0, 0.6) 93%, transparent 100%);
+  mask-image: linear-gradient(#000 82%, rgba(0, 0, 0, 0.6) 93%, transparent 100%);
 }
 .signature {
   position: absolute;
@@ -523,6 +533,18 @@ html[lang="ar"] #home .hero-name {
 }
 html[lang="ar"] #home .role-line {
   letter-spacing: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.06em;
+  font-size: clamp(18px, 1.5vw, 21px);
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+html[lang="ar"] #home .role-line .rl-org {
+  white-space: nowrap;
+  color: #dbe3f6;
 }
 .role-line a {
   white-space: nowrap;
@@ -1102,6 +1124,14 @@ html[lang="ar"] .jr-card h3 {
   }
   html[lang="ar"] #home .hero-name {
     line-height: 1.25;
+    font-size: min(16.6vw, 86px);
+  }
+  html[lang="ar"] #home .hero-name .n1,
+  html[lang="ar"] #home .hero-name .n2 {
+    translate: none;
+  }
+  html[lang="ar"] #home .role-line {
+    align-items: center;
   }
   #home .hero-name span {
     text-align: center;
@@ -1116,7 +1146,7 @@ html[lang="ar"] .jr-card h3 {
   .hero-info {
     position: relative;
     inset: auto;
-    margin-top: -36px;
+    margin-top: -22px;
     max-width: none;
     padding: 0 7%;
     text-align: center;
@@ -1394,7 +1424,8 @@ html[dir="rtl"] .tour-btn svg {
   .hero-kicker{position:relative;top:auto;padding:0 24px;text-align:center}
   .hero-ring{top:360px;width:70vw;margin:-35vw 0 0 -35vw}
   #home .hero-name,html[lang=ar] #home .hero-name{position:relative;top:auto;flex-direction:column;gap:0;margin-top:22px;font-size:min(15vw,124px);line-height:.95;text-align:center}
-  html[lang=ar] #home .hero-name{line-height:1.25}
+  html[lang=ar] #home .hero-name{line-height:1.25;font-size:min(13.2vw,110px)}
+  html[lang=ar] #home .hero-name .n1,html[lang=ar] #home .hero-name .n2{translate:none}
   #home .hero-name span{text-align:center}
   .portrait-pos{position:relative;left:auto;transform:none;height:min(58svh,640px);margin-top:-2vw}
   .hero-info{position:relative;inset:auto;margin-top:-44px;max-width:560px;padding:0 6%;text-align:center}
