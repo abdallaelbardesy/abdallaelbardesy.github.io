@@ -101,11 +101,15 @@ main,footer,header{position:relative;z-index:2}
 .cutout{width:100%;height:auto;display:block;
   -webkit-mask-image:linear-gradient(180deg,#000 80%,rgba(0,0,0,.55) 92%,transparent 100%);
   mask-image:linear-gradient(180deg,#000 80%,rgba(0,0,0,.55) 92%,transparent 100%);
-  filter:drop-shadow(0 16px 38px rgba(0,0,0,.55))}
+  filter:none}
 .portrait-wrap::before{content:"";position:absolute;left:50%;bottom:-40px;width:min(660px,140%);aspect-ratio:1;
   transform:translateX(-50%);border-radius:50%;
   background:radial-gradient(circle at 50% 56%,rgba(53,224,142,.26),rgba(41,182,168,.11) 46%,transparent 68%);
   filter:blur(28px);z-index:-1;pointer-events:none}
+.portrait-wrap::after{content:"";position:absolute;left:50%;bottom:-56px;width:min(430px,92%);height:150px;
+  transform:translateX(-50%);border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.62),rgba(0,0,0,.28) 45%,transparent 72%);
+  filter:blur(22px)}
 .badge-float{position:absolute;display:flex;align-items:center;gap:10px;padding:11px 15px;border-radius:16px;
   background:rgba(11,26,22,.82);backdrop-filter:blur(14px);border:1px solid var(--line-strong);
   font-size:13px;color:var(--ink);box-shadow:var(--shadow);white-space:nowrap}
